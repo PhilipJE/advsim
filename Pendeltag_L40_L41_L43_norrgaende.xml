@@ -2,9 +2,9 @@
 <m:model version="26" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:m="http://cia.his.se/facts/m" xmlns:oc="http://cia.his.se/facts/oc" xmlns:v="http://cia.his.se/facts/v" xmlns:n="http://cia.his.se/facts/n" xmlns:l="http://cia.his.se/facts/l" xmlns:f="http://cia.his.se/facts/f" xmlns:t="http://cia.his.se/facts/t" xmlns:a="http://cia.his.se/facts/a" xmlns:o="http://cia.his.se/facts/o" xmlns:idi="http://cia.his.se/facts/idi" xmlns:c="http://cia.his.se/facts/c" xsi:schemaLocation="http://cia.his.se/facts/m file:///C:/Users/sveb/My_Work/My_Projects/FACTS_2/Development/XML/Schemas/model.xsd http://cia.his.se/facts/oc file:///C:/Users/sveb/My_Work/My_Projects/FACTS_2/Development/XML/Schemas/object_commons.xsd http://cia.his.se/facts/v file:///C:/Users/sveb/My_Work/My_Projects/FACTS_2/Development/XML/Schemas/variants.xsd http://cia.his.se/facts/n file:///C:/Users/sveb/My_Work/My_Projects/FACTS_2/Development/XML/Schemas/nodes.xsd http://cia.his.se/facts/l file:///C:/Users/sveb/My_Work/My_Projects/FACTS_2/Development/XML/Schemas/logics.xsd http://cia.his.se/facts/f file:///C:/Users/sveb/My_Work/My_Projects/FACTS_2/Development/XML/Schemas/flows.xsd http://cia.his.se/facts/t file:///C:/Users/sveb/My_Work/My_Projects/FACTS_2/Development/XML/Schemas/templates.xsd http://cia.his.se/facts/a file:///C:/Users/sveb/My_Work/My_Projects/FACTS_2/Development/XML/Schemas/application.xsd http://cia.his.se/facts/o file:///C:/Users/sveb/My_Work/My_Projects/FACTS_2/Development/XML/Schemas/optimization.xsd http://cia.his.se/facts/idi file:///C:/Users/sveb/My_Work/My_Projects/FACTS_2/Development/XML/Schemas/input_data_interface.xsd">
   <m:settings>
     <m:start>2010-01-04T00:00:00</m:start>
-    <m:duration>6:00:00:00</m:duration>
+    <m:duration>30:00:00:00</m:duration>
     <m:warm_up>1:00:00:00</m:warm_up>
-    <m:replications>5</m:replications>
+    <m:replications>10</m:replications>
     <m:output_options>
       <m:shifting_bottleneck>false</m:shifting_bottleneck>
     </m:output_options>
@@ -14,17 +14,27 @@
       <m:link_msg>false</m:link_msg>
     </m:visuals>
   </m:settings>
-  <o:settings start="2010-01-04 00:00:00" simHorizon="6:00:00:00" simWarmUp="1:00:00:00" replications="5">
+  <o:settings start="2010-01-04 00:00:00" simHorizon="30:00:00:00" simWarmUp="1:00:00:00" replications="10">
     <o:inputs />
     <o:outputs />
     <o:objectives />
     <o:custom_outputs />
     <o:inputConstraints />
   </o:settings>
-  <m:experiments />
+  <m:experiments>
+    <m:experiment optId="2" />
+    <m:experiment optId="3" />
+    <m:experiment optId="4" />
+    <m:experiment optId="5" />
+    <m:experiment optId="11" />
+  </m:experiments>
   <a:settings />
   <t:templates />
-  <v:variants />
+  <v:variants>
+    <v:variant name="L41" id="var1" length="0.5" width="0.5" units="1" />
+    <v:variant name="L40" id="var2" length="0.5" width="0.5" units="1" />
+    <v:variant name="L43" id="var3" length="0.5" width="0.5" units="1" />
+  </v:variants>
   <oc:variables />
   <m:skills>
     <m:skill>processing_skill</m:skill>
@@ -76,7 +86,7 @@
                       <oc:distribution>
                         <oc:constant>
                           <oc:value data_type="time">
-                            <oc:value>0</oc:value>
+                            <oc:value>41:16:00:00</oc:value>
                           </oc:value>
                         </oc:constant>
                       </oc:distribution>
@@ -84,7 +94,24 @@
                   </oc:time>
                 </oc:limit>
                 <oc:variants>
-                  <oc:sequence cyclic="true" batch="false" sequence_batch="false" />
+                  <oc:sequence cyclic="true" batch="false" sequence_batch="false">
+                    <oc:table>
+                      <oc:cells>
+                        <oc:cell row="1" col="1" data_type="string">
+                          <oc:value>var1</oc:value>
+                        </oc:cell>
+                        <oc:cell row="1" col="2" data_type="distribution">
+                          <oc:distribution>
+                            <oc:constant>
+                              <oc:value data_type="integer">
+                                <oc:value>1</oc:value>
+                              </oc:value>
+                            </oc:constant>
+                          </oc:distribution>
+                        </oc:cell>
+                      </oc:cells>
+                    </oc:table>
+                  </oc:sequence>
                 </oc:variants>
               </oc:inter_arrival_time>
             </oc:creation>
@@ -950,7 +977,7 @@
                       <oc:distribution>
                         <oc:constant>
                           <oc:value data_type="time">
-                            <oc:value>0</oc:value>
+                            <oc:value>41:16:00:00</oc:value>
                           </oc:value>
                         </oc:constant>
                       </oc:distribution>
@@ -958,7 +985,24 @@
                   </oc:time>
                 </oc:limit>
                 <oc:variants>
-                  <oc:sequence cyclic="true" batch="false" sequence_batch="false" />
+                  <oc:sequence cyclic="true" batch="false" sequence_batch="false">
+                    <oc:table>
+                      <oc:cells>
+                        <oc:cell row="1" col="1" data_type="string">
+                          <oc:value>var2</oc:value>
+                        </oc:cell>
+                        <oc:cell row="1" col="2" data_type="distribution">
+                          <oc:distribution>
+                            <oc:constant>
+                              <oc:value data_type="integer">
+                                <oc:value>1</oc:value>
+                              </oc:value>
+                            </oc:constant>
+                          </oc:distribution>
+                        </oc:cell>
+                      </oc:cells>
+                    </oc:table>
+                  </oc:sequence>
                 </oc:variants>
               </oc:inter_arrival_time>
             </oc:creation>
@@ -1824,7 +1868,7 @@
                       <oc:distribution>
                         <oc:constant>
                           <oc:value data_type="time">
-                            <oc:value>0</oc:value>
+                            <oc:value>41:16:00:00</oc:value>
                           </oc:value>
                         </oc:constant>
                       </oc:distribution>
@@ -1832,7 +1876,24 @@
                   </oc:time>
                 </oc:limit>
                 <oc:variants>
-                  <oc:sequence cyclic="true" batch="false" sequence_batch="false" />
+                  <oc:sequence cyclic="true" batch="false" sequence_batch="false">
+                    <oc:table>
+                      <oc:cells>
+                        <oc:cell row="1" col="1" data_type="string">
+                          <oc:value>var3</oc:value>
+                        </oc:cell>
+                        <oc:cell row="1" col="2" data_type="distribution">
+                          <oc:distribution>
+                            <oc:constant>
+                              <oc:value data_type="integer">
+                                <oc:value>1</oc:value>
+                              </oc:value>
+                            </oc:constant>
+                          </oc:distribution>
+                        </oc:cell>
+                      </oc:cells>
+                    </oc:table>
+                  </oc:sequence>
                 </oc:variants>
               </oc:inter_arrival_time>
             </oc:creation>
@@ -2698,7 +2759,7 @@
                       <oc:distribution>
                         <oc:constant>
                           <oc:value data_type="time">
-                            <oc:value>0</oc:value>
+                            <oc:value>41:16:00:00</oc:value>
                           </oc:value>
                         </oc:constant>
                       </oc:distribution>
@@ -2706,7 +2767,24 @@
                   </oc:time>
                 </oc:limit>
                 <oc:variants>
-                  <oc:sequence cyclic="true" batch="false" sequence_batch="false" />
+                  <oc:sequence cyclic="true" batch="false" sequence_batch="false">
+                    <oc:table>
+                      <oc:cells>
+                        <oc:cell row="1" col="1" data_type="string">
+                          <oc:value>var3</oc:value>
+                        </oc:cell>
+                        <oc:cell row="1" col="2" data_type="distribution">
+                          <oc:distribution>
+                            <oc:constant>
+                              <oc:value data_type="integer">
+                                <oc:value>1</oc:value>
+                              </oc:value>
+                            </oc:constant>
+                          </oc:distribution>
+                        </oc:cell>
+                      </oc:cells>
+                    </oc:table>
+                  </oc:sequence>
                 </oc:variants>
               </oc:inter_arrival_time>
             </oc:creation>
@@ -7197,6 +7275,22 @@
               <oc:reference idref="node:3" active="True" weight="1" />
             </f:successors>
           </f:node>
+          <f:node idref="node:3">
+            <f:predecessors>
+              <oc:reference idref="node:2" active="True" weight="1" />
+            </f:predecessors>
+            <f:successors>
+              <oc:reference idref="node:4" active="True" weight="1" />
+            </f:successors>
+          </f:node>
+          <f:node idref="node:4">
+            <f:predecessors>
+              <oc:reference idref="node:3" active="True" weight="1" />
+            </f:predecessors>
+            <f:successors>
+              <oc:reference idref="node:5" active="True" weight="1" />
+            </f:successors>
+          </f:node>
           <f:node idref="node:14">
             <f:successors>
               <oc:reference idref="node:2" active="True" weight="1" />
@@ -7215,6 +7309,22 @@
               <oc:reference idref="node:29" active="True" weight="1" />
             </f:successors>
           </f:node>
+          <f:node idref="node:29">
+            <f:predecessors>
+              <oc:reference idref="node:28" active="True" weight="1" />
+            </f:predecessors>
+            <f:successors>
+              <oc:reference idref="node:30" active="True" weight="1" />
+            </f:successors>
+          </f:node>
+          <f:node idref="node:30">
+            <f:predecessors>
+              <oc:reference idref="node:29" active="True" weight="1" />
+            </f:predecessors>
+            <f:successors>
+              <oc:reference idref="node:31" active="True" weight="1" />
+            </f:successors>
+          </f:node>
           <f:node idref="node:40">
             <f:successors>
               <oc:reference idref="node:45" active="True" weight="1" />
@@ -7227,6 +7337,22 @@
             </f:predecessors>
             <f:successors>
               <oc:reference idref="node:46" active="True" weight="1" />
+            </f:successors>
+          </f:node>
+          <f:node idref="node:46">
+            <f:predecessors>
+              <oc:reference idref="node:45" active="True" weight="1" />
+            </f:predecessors>
+            <f:successors>
+              <oc:reference idref="node:47" active="True" weight="1" />
+            </f:successors>
+          </f:node>
+          <f:node idref="node:47">
+            <f:predecessors>
+              <oc:reference idref="node:46" active="True" weight="1" />
+            </f:predecessors>
+            <f:successors>
+              <oc:reference idref="node:48" active="True" weight="1" />
             </f:successors>
           </f:node>
           <f:node idref="node:59">
@@ -7246,20 +7372,20 @@
               <oc:reference idref="node:23" active="True" weight="1" />
             </f:successors>
           </f:node>
-          <f:node idref="node:3">
+          <f:node idref="node:23">
             <f:predecessors>
-              <oc:reference idref="node:2" active="True" weight="1" />
+              <oc:reference idref="node:22" active="True" weight="1" />
             </f:predecessors>
             <f:successors>
-              <oc:reference idref="node:4" active="True" weight="1" />
+              <oc:reference idref="node:24" active="True" weight="1" />
             </f:successors>
           </f:node>
-          <f:node idref="node:4">
+          <f:node idref="node:24">
             <f:predecessors>
-              <oc:reference idref="node:3" active="True" weight="1" />
+              <oc:reference idref="node:23" active="True" weight="1" />
             </f:predecessors>
             <f:successors>
-              <oc:reference idref="node:5" active="True" weight="1" />
+              <oc:reference idref="node:25" active="True" weight="1" />
             </f:successors>
           </f:node>
           <f:node idref="node:5">
@@ -7390,22 +7516,6 @@
               <oc:reference idref="node:22" active="True" weight="1" />
             </f:successors>
           </f:node>
-          <f:node idref="node:23">
-            <f:predecessors>
-              <oc:reference idref="node:22" active="True" weight="1" />
-            </f:predecessors>
-            <f:successors>
-              <oc:reference idref="node:24" active="True" weight="1" />
-            </f:successors>
-          </f:node>
-          <f:node idref="node:24">
-            <f:predecessors>
-              <oc:reference idref="node:23" active="True" weight="1" />
-            </f:predecessors>
-            <f:successors>
-              <oc:reference idref="node:25" active="True" weight="1" />
-            </f:successors>
-          </f:node>
           <f:node idref="node:25">
             <f:predecessors>
               <oc:reference idref="node:24" active="True" weight="1" />
@@ -7455,12 +7565,28 @@
               <oc:reference idref="node:64" active="True" weight="1" />
             </f:successors>
           </f:node>
+          <f:node idref="node:91">
+            <f:predecessors>
+              <oc:reference idref="node:62" active="True" weight="2" />
+            </f:predecessors>
+            <f:successors>
+              <oc:reference idref="node:92" active="True" weight="1" />
+            </f:successors>
+          </f:node>
           <f:node idref="node:64">
             <f:predecessors>
               <oc:reference idref="node:63" active="True" weight="1" />
             </f:predecessors>
             <f:successors>
               <oc:reference idref="node:65" active="True" weight="1" />
+            </f:successors>
+          </f:node>
+          <f:node idref="node:92">
+            <f:predecessors>
+              <oc:reference idref="node:91" active="True" weight="1" />
+            </f:predecessors>
+            <f:successors>
+              <oc:reference idref="node:93" active="True" weight="1" />
             </f:successors>
           </f:node>
           <f:node idref="node:65">
@@ -7584,12 +7710,28 @@
               <oc:reference idref="node:80" active="True" weight="1" />
             </f:successors>
           </f:node>
+          <f:node idref="node:84">
+            <f:predecessors>
+              <oc:reference idref="node:78" active="True" weight="1" />
+            </f:predecessors>
+            <f:successors>
+              <oc:reference idref="node:85" active="True" weight="1" />
+            </f:successors>
+          </f:node>
           <f:node idref="node:80">
             <f:predecessors>
               <oc:reference idref="node:79" active="True" weight="1" />
             </f:predecessors>
             <f:successors>
               <oc:reference idref="node:81" active="True" weight="1" />
+            </f:successors>
+          </f:node>
+          <f:node idref="node:85">
+            <f:predecessors>
+              <oc:reference idref="node:84" active="True" weight="1" />
+            </f:predecessors>
+            <f:successors>
+              <oc:reference idref="node:86" active="True" weight="1" />
             </f:successors>
           </f:node>
           <f:node idref="node:81">
@@ -7612,22 +7754,6 @@
             <f:predecessors>
               <oc:reference idref="node:82" active="True" weight="1" />
             </f:predecessors>
-          </f:node>
-          <f:node idref="node:84">
-            <f:predecessors>
-              <oc:reference idref="node:78" active="True" weight="1" />
-            </f:predecessors>
-            <f:successors>
-              <oc:reference idref="node:85" active="True" weight="1" />
-            </f:successors>
-          </f:node>
-          <f:node idref="node:85">
-            <f:predecessors>
-              <oc:reference idref="node:84" active="True" weight="1" />
-            </f:predecessors>
-            <f:successors>
-              <oc:reference idref="node:86" active="True" weight="1" />
-            </f:successors>
           </f:node>
           <f:node idref="node:86">
             <f:predecessors>
@@ -7665,22 +7791,6 @@
             <f:predecessors>
               <oc:reference idref="node:89" active="True" weight="1" />
             </f:predecessors>
-          </f:node>
-          <f:node idref="node:91">
-            <f:predecessors>
-              <oc:reference idref="node:62" active="True" weight="2" />
-            </f:predecessors>
-            <f:successors>
-              <oc:reference idref="node:92" active="True" weight="1" />
-            </f:successors>
-          </f:node>
-          <f:node idref="node:92">
-            <f:predecessors>
-              <oc:reference idref="node:91" active="True" weight="1" />
-            </f:predecessors>
-            <f:successors>
-              <oc:reference idref="node:93" active="True" weight="1" />
-            </f:successors>
           </f:node>
           <f:node idref="node:93">
             <f:predecessors>
@@ -7799,22 +7909,6 @@
               <oc:reference idref="node:106" active="True" weight="1" />
             </f:predecessors>
           </f:node>
-          <f:node idref="node:29">
-            <f:predecessors>
-              <oc:reference idref="node:28" active="True" weight="1" />
-            </f:predecessors>
-            <f:successors>
-              <oc:reference idref="node:30" active="True" weight="1" />
-            </f:successors>
-          </f:node>
-          <f:node idref="node:30">
-            <f:predecessors>
-              <oc:reference idref="node:29" active="True" weight="1" />
-            </f:predecessors>
-            <f:successors>
-              <oc:reference idref="node:31" active="True" weight="1" />
-            </f:successors>
-          </f:node>
           <f:node idref="node:31">
             <f:predecessors>
               <oc:reference idref="node:30" active="True" weight="1" />
@@ -7895,20 +7989,20 @@
               <oc:reference idref="node:42" active="True" weight="1" />
             </f:successors>
           </f:node>
-          <f:node idref="node:46">
+          <f:node idref="node:42">
             <f:predecessors>
-              <oc:reference idref="node:45" active="True" weight="1" />
+              <oc:reference idref="node:41" active="True" weight="1" />
             </f:predecessors>
             <f:successors>
-              <oc:reference idref="node:47" active="True" weight="1" />
+              <oc:reference idref="node:43" active="True" weight="1" />
             </f:successors>
           </f:node>
-          <f:node idref="node:47">
+          <f:node idref="node:43">
             <f:predecessors>
-              <oc:reference idref="node:46" active="True" weight="1" />
+              <oc:reference idref="node:42" active="True" weight="1" />
             </f:predecessors>
             <f:successors>
-              <oc:reference idref="node:48" active="True" weight="1" />
+              <oc:reference idref="node:44" active="True" weight="1" />
             </f:successors>
           </f:node>
           <f:node idref="node:48">
@@ -7997,22 +8091,6 @@
             </f:predecessors>
             <f:successors>
               <oc:reference idref="node:59" active="True" weight="1" />
-            </f:successors>
-          </f:node>
-          <f:node idref="node:42">
-            <f:predecessors>
-              <oc:reference idref="node:41" active="True" weight="1" />
-            </f:predecessors>
-            <f:successors>
-              <oc:reference idref="node:43" active="True" weight="1" />
-            </f:successors>
-          </f:node>
-          <f:node idref="node:43">
-            <f:predecessors>
-              <oc:reference idref="node:42" active="True" weight="1" />
-            </f:predecessors>
-            <f:successors>
-              <oc:reference idref="node:44" active="True" weight="1" />
             </f:successors>
           </f:node>
           <f:node idref="node:44">
